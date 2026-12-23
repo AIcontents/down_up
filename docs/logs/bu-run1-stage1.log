@@ -1,0 +1,4 @@
+RESULT total=28 succeeded=25 failed=3 skipped=0 millis=1824
+FAIL Bottom1RepositoryWithDatabaseTest#findPage_withInvalidArguments_failsFastWithIllegalArgumentException | page=-1, size=10 | org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <com.example.taskapi.repository.RepositoryException>
+FAIL Bottom1RepositoryWithDatabaseTest#findPage_withInvalidArguments_failsFastWithIllegalArgumentException | page=0, size=0 | org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+FAIL Bottom1RepositoryWithDatabaseTest#findPage_withInvalidArguments_failsFastWithIllegalArgumentException | page=0, size=-1 | org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <com.example.taskapi.repository.RepositoryException>

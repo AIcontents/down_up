@@ -1,0 +1,75 @@
+{
+  "id": "D01",
+  "layer": "Контроллер",
+  "expected": "S1",
+  "title": "POST /api/tasks отвечает 200 без заголовка Location вместо 201",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 3,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage1ControllerWithStubServiceTest#create_titleOf100Characters_isAccepted_101IsRejected",
+        "Stage1ControllerWithStubServiceTest#create_validRequest_returns201WithLocationAndTaskBody",
+        "Stage1ControllerWithStubServiceTest#create_withTitleOnly_passesNullForOptionalFields"
+      ],
+      "seconds": 1.6
+    },
+    "S2": {
+      "total": 45,
+      "failed": 5,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#create_dueDateBoundary_todayIsAllowed_yesterdayIsNot",
+        "Stage2ControllerAndServiceTest#create_sameTitleAsFinishedTask_isAllowed",
+        "Stage2ControllerAndServiceTest#create_titleWithUnicodeWhitespace_isNormalisedTheSameWayItIsValidated",
+        "Stage2ControllerAndServiceTest#create_withTitleOnly_returns201AndAppliesDefaults"
+      ],
+      "seconds": 1.51
+    },
+    "S3": {
+      "total": 20,
+      "failed": 17,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#concurrentCreates_ofTheSameTitle_produceExactlyOneTask",
+        "Stage3FullStackWithDatabaseTest#create_cyrillicTextRoundTrips",
+        "Stage3FullStackWithDatabaseTest#create_descriptionOfMaximumLength_isPersisted",
+        "Stage3FullStackWithDatabaseTest#create_duplicateTitle_isDetectedIgnoringCase",
+        "Stage3FullStackWithDatabaseTest#create_sameTitleAsFinishedTask_isAllowed",
+        "Stage3FullStackWithDatabaseTest#create_storesTrimmedTitle_defaults_andEnumsAsText",
+        "Stage3FullStackWithDatabaseTest#create_titleOf100VisibleCharactersWithLeadingUnicodeSpace_isStored",
+        "Stage3FullStackWithDatabaseTest#create_titleWithApostrophe_isStoredAndRecognisedAsDuplicate",
+        "Stage3FullStackWithDatabaseTest#createdAt_comesFromTheClockAndSurvivesTheDatabase",
+        "Stage3FullStackWithDatabaseTest#createdAt_withTheRealClock_isIdenticalInTheCreateResponseAndInLaterReads",
+        "Stage3FullStackWithDatabaseTest#delete_inProgressTask_isRejected_andTheRowStays",
+        "Stage3FullStackWithDatabaseTest#identifiers_areGeneratedByTheDatabase",
+        "Stage3FullStackWithDatabaseTest#illegalTransition_returns409_andLeavesTheStoredStatusUntouched",
+        "Stage3FullStackWithDatabaseTest#lifecycle_createReadUpdateChangeStatusDelete",
+        "Stage3FullStackWithDatabaseTest#list_filtersByStatusAndPaginates",
+        "Stage3FullStackWithDatabaseTest#list_isOrderedByPriorityThenDueDateThenId",
+        "Stage3FullStackWithDatabaseTest#update_keepingOwnTitle_isNotADuplicate"
+      ],
+      "seconds": 1.76
+    },
+    "S4": {
+      "total": 6,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage4EndToEndHttpTest#cyrillicPayload_survivesTheWire",
+        "Stage4EndToEndHttpTest#lifecycle_overRealHttp"
+      ],
+      "seconds": 2.81
+    }
+  },
+  "first_detected": "S1"
+}

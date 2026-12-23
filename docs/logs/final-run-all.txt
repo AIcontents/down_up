@@ -1,0 +1,20 @@
+=== Stage1ControllerWithStubServiceTest
+RESULT total=47 succeeded=47 failed=0 skipped=0 millis=791
+=== Stage2ControllerAndServiceTest
+RESULT total=45 succeeded=45 failed=0 skipped=0 millis=813
+=== Stage3FullStackWithDatabaseTest
+RESULT total=20 succeeded=20 failed=0 skipped=0 millis=1419
+=== Stage4EndToEndHttpTest
+RESULT total=6 succeeded=6 failed=0 skipped=0 millis=2235
+=== Bottom1RepositoryWithDatabaseTest
+RESULT total=28 succeeded=28 failed=0 skipped=0 millis=1208
+=== Bottom2ServiceWithRepositoryTest
+RESULT total=57 succeeded=57 failed=0 skipped=0 millis=2012
+=== Bottom3ControllerWithServiceTest
+RESULT total=77 succeeded=77 failed=0 skipped=0 millis=2273
+=== Bottom4HttpEndToEndTest
+RESULT total=7 succeeded=7 failed=0 skipped=0 millis=2716
+
+real	0m25.502s
+user	0m21.875s
+sys	0m1.019s

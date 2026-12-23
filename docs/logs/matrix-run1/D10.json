@@ -1,0 +1,45 @@
+{
+  "id": "D10",
+  "layer": "Сервис",
+  "expected": "S2",
+  "title": "Просроченные считаются от системных часов, а не от Clock сервиса",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.37
+    },
+    "S2": {
+      "total": 45,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.49
+    },
+    "S3": {
+      "total": 20,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.88
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.21
+    }
+  },
+  "first_detected": null
+}

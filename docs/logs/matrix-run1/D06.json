@@ -1,0 +1,48 @@
+{
+  "id": "D06",
+  "layer": "Сервис",
+  "expected": "S2",
+  "title": "Граница срока: «сегодня» считается прошедшей датой (isBefore -> !isAfter)",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.43
+    },
+    "S2": {
+      "total": 45,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#create_dueDateBoundary_todayIsAllowed_yesterdayIsNot",
+        "Stage2ControllerAndServiceTest#update_unchangedPastDueDateIsKept_butANewPastDateIsRejected"
+      ],
+      "seconds": 1.45
+    },
+    "S3": {
+      "total": 20,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.88
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.13
+    }
+  },
+  "first_detected": "S2"
+}

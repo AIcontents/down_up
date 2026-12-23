@@ -1,0 +1,2 @@
+RESULT total=43 succeeded=42 failed=1 skipped=0 millis=905
+FAIL Stage2ControllerAndServiceTest#create_titleWithUnicodeWhitespace_isNormalisedTheSameWayItIsValidated | create_titleWithUnicodeWhitespace_isNormalisedTheSameWayItIsValidated() | org.opentest4j.AssertionFailedError: an em space is whitespace for the controller, so it must be for the service too ==> expected: <409> but was: <201>

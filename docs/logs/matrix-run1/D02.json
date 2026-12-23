@@ -1,0 +1,47 @@
+{
+  "id": "D02",
+  "layer": "Контроллер",
+  "expected": "S1",
+  "title": "Заголовок из одних пробелов проходит валидацию (isBlank -> isEmpty)",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage1ControllerWithStubServiceTest#create_blankTitle_returns400AndNeverCallsService"
+      ],
+      "seconds": 1.41
+    },
+    "S2": {
+      "total": 45,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.43
+    },
+    "S3": {
+      "total": 20,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.91
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.13
+    }
+  },
+  "first_detected": "S1"
+}

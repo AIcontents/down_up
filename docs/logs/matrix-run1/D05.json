@@ -1,0 +1,49 @@
+{
+  "id": "D05",
+  "layer": "Сервис",
+  "expected": "S2",
+  "title": "Таблица переходов разрешает «переоткрыть» DONE -> IN_PROGRESS",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.57
+    },
+    "S2": {
+      "total": 45,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#changeStatus_followsTheTransitionTable"
+      ],
+      "seconds": 1.49
+    },
+    "S3": {
+      "total": 20,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#illegalTransition_returns409_andLeavesTheStoredStatusUntouched"
+      ],
+      "seconds": 1.97
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.15
+    }
+  },
+  "first_detected": "S2"
+}

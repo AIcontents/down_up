@@ -1,0 +1,50 @@
+{
+  "id": "D09",
+  "layer": "Сервис",
+  "expected": "S2",
+  "title": "При PUT проверка уникальности не исключает саму редактируемую задачу",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.29
+    },
+    "S2": {
+      "total": 45,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#update_keepingTheSameTitle_isNotADuplicateOfItself",
+        "Stage2ControllerAndServiceTest#update_unchangedPastDueDateIsKept_butANewPastDateIsRejected"
+      ],
+      "seconds": 1.47
+    },
+    "S3": {
+      "total": 20,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#update_keepingOwnTitle_isNotADuplicate"
+      ],
+      "seconds": 1.88
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.12
+    }
+  },
+  "first_detected": "S2"
+}

@@ -1,0 +1,11 @@
+Run 1 (frozen test date 2026-12-11 = the real date of the machine), defects D01-D10
+D01  first=S1  S1:FAIL 3/47  S2:FAIL 5/45  S3:FAIL 17/20  S4:FAIL 2/6
+D02  first=S1  S1:FAIL 2/47  S2:pass  S3:pass  S4:pass
+D03  first=S1  S1:FAIL 3/47  S2:FAIL 1/45  S3:FAIL 2/20  S4:FAIL 2/6
+D04  first=S1  S1:FAIL 1/47  S2:FAIL 12/45  S3:FAIL 1/20  S4:FAIL 1/6
+D05  first=S2  S1:pass  S2:FAIL 1/45  S3:FAIL 1/20  S4:pass
+D06  first=S2  S1:pass  S2:FAIL 2/45  S3:pass  S4:pass
+D07  first=S2  S1:pass  S2:FAIL 4/45  S3:FAIL 2/20  S4:pass
+D08  first=S2  S1:pass  S2:FAIL 1/45  S3:FAIL 1/20  S4:pass
+D09  first=S2  S1:pass  S2:FAIL 2/45  S3:FAIL 1/20  S4:pass
+D10  first=None  S1:pass  S2:pass  S3:pass  S4:pass

@@ -1,0 +1,53 @@
+{
+  "id": "D07",
+  "layer": "Сервис",
+  "expected": "S2",
+  "title": "Заголовок не нормализуется (нет strip) ни при сохранении, ни при проверке уникальности",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.38
+    },
+    "S2": {
+      "total": 45,
+      "failed": 4,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#create_duplicateOfActiveTask_returns409_ignoringCaseAndSurroundingSpaces",
+        "Stage2ControllerAndServiceTest#create_titleWithUnicodeWhitespace_isNormalisedTheSameWayItIsValidated",
+        "Stage2ControllerAndServiceTest#create_trimsTheTitle_andChecksUniquenessByTheTrimmedValue",
+        "Stage2ControllerAndServiceTest#update_replacesFields_trimsTitle_andKeepsPriorityWhenItIsOmitted"
+      ],
+      "seconds": 1.4
+    },
+    "S3": {
+      "total": 20,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#create_storesTrimmedTitle_defaults_andEnumsAsText",
+        "Stage3FullStackWithDatabaseTest#create_titleOf100VisibleCharactersWithLeadingUnicodeSpace_isStored"
+      ],
+      "seconds": 1.88
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.09
+    }
+  },
+  "first_detected": "S2"
+}

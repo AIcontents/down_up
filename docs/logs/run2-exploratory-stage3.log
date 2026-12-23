@@ -1,0 +1,4 @@
+RESULT total=20 succeeded=17 failed=3 skipped=0 millis=1342
+FAIL Stage3FullStackWithDatabaseTest#concurrentCreates_ofTheSameTitle_produceExactlyOneTask | concurrentCreates_ofTheSameTitle_produceExactlyOneTask() | org.opentest4j.AssertionFailedError: only one task may be stored ==> expected: <[1]> but was: <[2]>
+FAIL Stage3FullStackWithDatabaseTest#createdAt_withTheRealClock_isIdenticalInTheCreateResponseAndInLaterReads | createdAt_withTheRealClock_isIdenticalInTheCreateResponseAndInLaterReads() | org.opentest4j.AssertionFailedError: expected: <2026-12-10T22:54:48.458463154Z> but was: <2026-12-10T22:54:48.458463Z>
+FAIL Stage3FullStackWithDatabaseTest#create_titleOf100VisibleCharactersWithLeadingUnicodeSpace_isStored | create_titleOf100VisibleCharactersWithLeadingUnicodeSpace_isStored() | org.opentest4j.AssertionFailedError: {"error":"INTERNAL_ERROR","message":"Internal server error"} ==> expected: <201> but was: <500>

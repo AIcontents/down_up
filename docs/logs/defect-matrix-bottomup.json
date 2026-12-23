@@ -1,0 +1,1017 @@
+{
+  "baseline": {
+    "B1": {
+      "total": 28,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.91
+    },
+    "B2": {
+      "total": 57,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 2.78
+    },
+    "B3": {
+      "total": 77,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.36
+    },
+    "B4": {
+      "total": 7,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.59
+    }
+  },
+  "defects": [
+    {
+      "id": "D01",
+      "layer": "Контроллер",
+      "expected": "B3",
+      "title": "POST /api/tasks отвечает 200 без заголовка Location вместо 201",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.23
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.25
+        },
+        "B3": {
+          "total": 77,
+          "failed": 28,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#changeStatus_missingOrUnknownStatus_returns400",
+            "Bottom3ControllerWithServiceTest#concurrentPosts_ofTheSameTitle_produceOne201AndSevenConflicts",
+            "Bottom3ControllerWithServiceTest#create_descriptionOf1000Characters_isAccepted_1001IsRejected",
+            "Bottom3ControllerWithServiceTest#create_dueDateBoundary_todayIsAllowed_yesterdayIsNot",
+            "Bottom3ControllerWithServiceTest#create_duplicateOfActiveTask_returns409_ignoringCaseAndSurroundingSpaces",
+            "Bottom3ControllerWithServiceTest#create_returns201WithLocationAndBody_andStoresTheTask",
+            "Bottom3ControllerWithServiceTest#create_sameTitleAsFinishedTask_isAllowed",
+            "Bottom3ControllerWithServiceTest#create_titleDifferingOnlyByEmSpaceAndCase_returns409",
+            "Bottom3ControllerWithServiceTest#create_titleOf100Characters_isAccepted_101IsRejected",
+            "Bottom3ControllerWithServiceTest#create_titleOf100VisibleCharactersWithLeadingEmSpace_returns201",
+            "Bottom3ControllerWithServiceTest#createdAt_withTheRealClock_isTheSameInTheCreateResponseAndInLaterReads",
+            "Bottom3ControllerWithServiceTest#delete_inProgressTask_returns409AndKeepsIt",
+            "Bottom3ControllerWithServiceTest#delete_newTask_returns204AndRemovesIt",
+            "Bottom3ControllerWithServiceTest#get_existingTask_returns200",
+            "Bottom3ControllerWithServiceTest#list_filtersByStatus",
+            "Bottom3ControllerWithServiceTest#list_isOrderedByPriorityThenDueDateThenId",
+            "Bottom3ControllerWithServiceTest#list_withPageAndSize_returnsTheRequestedSlice_andTheTotal",
+            "Bottom3ControllerWithServiceTest#list_withoutParameters_usesPage0AndSize20",
+            "Bottom3ControllerWithServiceTest#update_keepingTheSameTitle_returns200",
+            "Bottom3ControllerWithServiceTest#update_replacesFields_returns200",
+            "Bottom3ControllerWithServiceTest#update_toAPastDueDate_returns422",
+            "Bottom3ControllerWithServiceTest#update_toTitleOfAnotherActiveTask_returns409",
+            "Bottom3ControllerWithServiceTest#update_withoutTitle_returns400",
+            "Bottom3ControllerWithServiceTest#whenTheDatabaseIsBroken_returns500WithoutLeakingSqlDetails"
+          ],
+          "seconds": 3.67
+        },
+        "B4": {
+          "total": 7,
+          "failed": 3,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom4HttpEndToEndTest#cyrillicPayload_survivesTheWire",
+            "Bottom4HttpEndToEndTest#lifecycle_overRealHttp",
+            "Bottom4HttpEndToEndTest#parallelConnections_withTheSameTitle_produceOne201AndSevenConflicts"
+          ],
+          "seconds": 3.93
+        }
+      },
+      "first_detected": "B3"
+    },
+    {
+      "id": "D02",
+      "layer": "Контроллер",
+      "expected": "B3",
+      "title": "Заголовок из одних пробелов проходит валидацию (isBlank -> isEmpty)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.31
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.51
+        },
+        "B3": {
+          "total": 77,
+          "failed": 3,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#create_blankTitle_returns400AndStoresNothing"
+          ],
+          "seconds": 4.67
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.32
+        }
+      },
+      "first_detected": "B3"
+    },
+    {
+      "id": "D03",
+      "layer": "Контроллер",
+      "expected": "B3",
+      "title": "Контроллер передаёт в сервис page и size в перепутанном порядке",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.54
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.36
+        },
+        "B3": {
+          "total": 77,
+          "failed": 5,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#list_filtersByStatus",
+            "Bottom3ControllerWithServiceTest#list_isOrderedByPriorityThenDueDateThenId",
+            "Bottom3ControllerWithServiceTest#list_withPageAndSize_returnsTheRequestedSlice_andTheTotal",
+            "Bottom3ControllerWithServiceTest#list_withoutParameters_usesPage0AndSize20",
+            "Bottom3ControllerWithServiceTest#trailingSlashIsIgnored"
+          ],
+          "seconds": 4.58
+        },
+        "B4": {
+          "total": 7,
+          "failed": 2,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom4HttpEndToEndTest#lifecycle_overRealHttp",
+            "Bottom4HttpEndToEndTest#queryString_reachesTheController"
+          ],
+          "seconds": 4.55
+        }
+      },
+      "first_detected": "B3"
+    },
+    {
+      "id": "D04",
+      "layer": "Контроллер",
+      "expected": "B3",
+      "title": "Недопустимый переход статуса не превращается в 409 (падает в 500)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.29
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.03
+        },
+        "B3": {
+          "total": 77,
+          "failed": 12,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#changeStatus_followsTheTransitionTable"
+          ],
+          "seconds": 3.35
+        },
+        "B4": {
+          "total": 7,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom4HttpEndToEndTest#errors_travelAsStatusCodesWithJsonBodies"
+          ],
+          "seconds": 3.91
+        }
+      },
+      "first_detected": "B3"
+    },
+    {
+      "id": "D05",
+      "layer": "Сервис",
+      "expected": "B2",
+      "title": "Таблица переходов разрешает «переоткрыть» DONE -> IN_PROGRESS",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.04
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#changeStatus_followsTheTransitionTable_andPersistsTheResult"
+          ],
+          "seconds": 2.96
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#changeStatus_followsTheTransitionTable"
+          ],
+          "seconds": 3.63
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.94
+        }
+      },
+      "first_detected": "B2"
+    },
+    {
+      "id": "D06",
+      "layer": "Сервис",
+      "expected": "B2",
+      "title": "Граница срока: «сегодня» считается прошедшей датой (isBefore -> !isAfter)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.25
+        },
+        "B2": {
+          "total": 57,
+          "failed": 2,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#create_dueDateBoundary_todayIsAllowed_yesterdayIsNot",
+            "Bottom2ServiceWithRepositoryTest#update_unchangedPastDueDateIsKept_butANewPastDateIsRejected"
+          ],
+          "seconds": 3.66
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#create_dueDateBoundary_todayIsAllowed_yesterdayIsNot"
+          ],
+          "seconds": 3.94
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.05
+        }
+      },
+      "first_detected": "B2"
+    },
+    {
+      "id": "D07",
+      "layer": "Сервис",
+      "expected": "B2",
+      "title": "Заголовок не нормализуется (нет strip) ни при сохранении, ни при проверке уникальности",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.41
+        },
+        "B2": {
+          "total": 57,
+          "failed": 10,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#create_blankTitle_isRejectedByTheServiceItself",
+            "Bottom2ServiceWithRepositoryTest#create_duplicateOfActiveTask_isRejected_ignoringCaseAndSurroundingSpaces",
+            "Bottom2ServiceWithRepositoryTest#create_stripsTheTitle_includingUnicodeWhitespace",
+            "Bottom2ServiceWithRepositoryTest#create_titleDifferingOnlyByUnicodeWhitespaceAndCase_isADuplicate",
+            "Bottom2ServiceWithRepositoryTest#create_titleOf100VisibleCharactersWithLeadingEmSpace_isStored",
+            "Bottom2ServiceWithRepositoryTest#update_blankTitle_isRejectedByTheServiceItself",
+            "Bottom2ServiceWithRepositoryTest#update_replacesFields_stripsTitle_keepsPriorityWhenOmitted_andClearsAnOmittedDueDate"
+          ],
+          "seconds": 3.5
+        },
+        "B3": {
+          "total": 77,
+          "failed": 5,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#create_duplicateOfActiveTask_returns409_ignoringCaseAndSurroundingSpaces",
+            "Bottom3ControllerWithServiceTest#create_titleDifferingOnlyByEmSpaceAndCase_returns409",
+            "Bottom3ControllerWithServiceTest#create_titleOf100VisibleCharactersWithLeadingEmSpace_returns201",
+            "Bottom3ControllerWithServiceTest#create_withTitleOnly_trimsTheTitle_andAppliesDefaults",
+            "Bottom3ControllerWithServiceTest#update_replacesFields_returns200"
+          ],
+          "seconds": 3.99
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.04
+        }
+      },
+      "first_detected": "B2"
+    },
+    {
+      "id": "D08",
+      "layer": "Сервис",
+      "expected": "B2",
+      "title": "Статистика не дополняет отсутствующие статусы нулями",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.4
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#stats_onEmptyDatabase_reportZeroForEveryStatus"
+          ],
+          "seconds": 3.44
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#stats_onEmptyDatabase_reportsZeroForEveryStatus"
+          ],
+          "seconds": 4.45
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.02
+        }
+      },
+      "first_detected": "B2"
+    },
+    {
+      "id": "D09",
+      "layer": "Сервис",
+      "expected": "B2",
+      "title": "При PUT проверка уникальности не исключает саму редактируемую задачу",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 1.92
+        },
+        "B2": {
+          "total": 57,
+          "failed": 2,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#update_keepingTheSameTitle_isNotADuplicateOfItself",
+            "Bottom2ServiceWithRepositoryTest#update_unchangedPastDueDateIsKept_butANewPastDateIsRejected"
+          ],
+          "seconds": 3.07
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#update_keepingTheSameTitle_returns200"
+          ],
+          "seconds": 3.81
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.14
+        }
+      },
+      "first_detected": "B2"
+    },
+    {
+      "id": "D10",
+      "layer": "Сервис",
+      "expected": "B2",
+      "title": "Просроченные считаются от системных часов, а не от Clock сервиса",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.14
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#overdue_usesTheServiceClock_andTheStrictBoundary"
+          ],
+          "seconds": 2.95
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#overdue_returnsOnlyActiveTasksDueStrictlyBeforeToday"
+          ],
+          "seconds": 3.19
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.59
+        }
+      },
+      "first_detected": "B2"
+    },
+    {
+      "id": "D11",
+      "layer": "Репозиторий / БД",
+      "expected": "B1",
+      "title": "SQL «просрочено»: due_date <= ? (сегодняшние задачи считаются просроченными)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom1RepositoryWithDatabaseTest#findOverdue_isStrictlyBeforeToday_activeOnly_oldestFirst"
+          ],
+          "seconds": 2.15
+        },
+        "B2": {
+          "total": 57,
+          "failed": 2,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#overdue_usesTheServiceClock_andTheStrictBoundary",
+            "Bottom2ServiceWithRepositoryTest#stats_countsEveryStatus_andTheOverdueTasks"
+          ],
+          "seconds": 3.43
+        },
+        "B3": {
+          "total": 77,
+          "failed": 2,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#overdue_returnsOnlyActiveTasksDueStrictlyBeforeToday",
+            "Bottom3ControllerWithServiceTest#stats_returnsEveryCounter_andOverdue"
+          ],
+          "seconds": 3.62
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.81
+        }
+      },
+      "first_detected": "B1"
+    },
+    {
+      "id": "D12",
+      "layer": "Репозиторий / БД",
+      "expected": "B1",
+      "title": "Сортировка списка по priority DESC как по строке (MEDIUM > LOW > HIGH)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom1RepositoryWithDatabaseTest#findPage_isOrderedByPriorityThenDueDateThenId"
+          ],
+          "seconds": 2.11
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#list_isOrderedAndPagedByTheDatabase_andReportsTheTotal"
+          ],
+          "seconds": 2.86
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#list_isOrderedByPriorityThenDueDateThenId"
+          ],
+          "seconds": 4.03
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.91
+        }
+      },
+      "first_detected": "B1"
+    },
+    {
+      "id": "D13",
+      "layer": "Репозиторий / БД",
+      "expected": "B1",
+      "title": "Проверка дубликата не учитывает статус: завершённые задачи блокируют заголовок",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom1RepositoryWithDatabaseTest#existsActiveWithTitle_ignoresFinishedTasks"
+          ],
+          "seconds": 2.15
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#create_sameTitleAsFinishedTask_isAllowed"
+          ],
+          "seconds": 3.44
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#create_sameTitleAsFinishedTask_isAllowed"
+          ],
+          "seconds": 4.88
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.03
+        }
+      },
+      "first_detected": "B1"
+    },
+    {
+      "id": "D14",
+      "layer": "Репозиторий / БД",
+      "expected": "B1",
+      "title": "Проверка дубликата собирает SQL конкатенацией строк (ломается на апострофе)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom1RepositoryWithDatabaseTest#existsActiveWithTitle_treatsQuotesAndWildcardsLiterally"
+          ],
+          "seconds": 2.65
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#create_titleWithQuotesAndCyrillic_isStoredAndRecognisedAsDuplicate"
+          ],
+          "seconds": 2.94
+        },
+        "B3": {
+          "total": 77,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.02
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.32
+        }
+      },
+      "first_detected": "B1"
+    },
+    {
+      "id": "D15",
+      "layer": "Репозиторий / БД",
+      "expected": "B1",
+      "title": "Колонка description в схеме VARCHAR(255), а валидация разрешает 1000 символов",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom1RepositoryWithDatabaseTest#textWithQuotesCyrillicAndSqlLookalikes_roundTripsAndIsNeverExecuted"
+          ],
+          "seconds": 2.36
+        },
+        "B2": {
+          "total": 57,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom2ServiceWithRepositoryTest#create_descriptionOf1000Characters_isStored"
+          ],
+          "seconds": 4.2
+        },
+        "B3": {
+          "total": 77,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom3ControllerWithServiceTest#create_descriptionOf1000Characters_isAccepted_1001IsRejected"
+          ],
+          "seconds": 4.32
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.24
+        }
+      },
+      "first_detected": "B1"
+    },
+    {
+      "id": "D16",
+      "layer": "Репозиторий / БД",
+      "expected": "B1",
+      "title": "Проверка дубликата сравнивает заголовки с учётом регистра (LOWER убран)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 3,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom1RepositoryWithDatabaseTest#existsActiveWithTitle_canExcludeTheTaskBeingEdited",
+            "Bottom1RepositoryWithDatabaseTest#existsActiveWithTitle_ignoresCase_inLatinAndCyrillic",
+            "Bottom1RepositoryWithDatabaseTest#existsActiveWithTitle_treatsQuotesAndWildcardsLiterally"
+          ],
+          "seconds": 2.31
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.06
+        },
+        "B3": {
+          "total": 77,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.59
+        },
+        "B4": {
+          "total": 7,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.26
+        }
+      },
+      "first_detected": "B1"
+    },
+    {
+      "id": "D17",
+      "layer": "HTTP-адаптер",
+      "expected": "B4",
+      "title": "Content-Length считается в символах, а не в байтах (ломает кириллицу)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.75
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.9
+        },
+        "B3": {
+          "total": 77,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.63
+        },
+        "B4": {
+          "total": 7,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom4HttpEndToEndTest#cyrillicPayload_survivesTheWire"
+          ],
+          "seconds": 3.88
+        }
+      },
+      "first_detected": "B4"
+    },
+    {
+      "id": "D18",
+      "layer": "HTTP-адаптер",
+      "expected": "B4",
+      "title": "Адаптер отбрасывает query string запроса (передаёт только путь)",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.36
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.53
+        },
+        "B3": {
+          "total": 77,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 4.27
+        },
+        "B4": {
+          "total": 7,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom4HttpEndToEndTest#queryString_reachesTheController"
+          ],
+          "seconds": 3.91
+        }
+      },
+      "first_detected": "B4"
+    },
+    {
+      "id": "D19",
+      "layer": "HTTP-адаптер",
+      "expected": "B4",
+      "title": "Тело запроса декодируется как ISO-8859-1 вместо UTF-8",
+      "stages": {
+        "B1": {
+          "total": 28,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.42
+        },
+        "B2": {
+          "total": 57,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 2.78
+        },
+        "B3": {
+          "total": 77,
+          "failed": 0,
+          "detected": false,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [],
+          "seconds": 3.45
+        },
+        "B4": {
+          "total": 7,
+          "failed": 1,
+          "detected": true,
+          "crashed": false,
+          "timed_out": false,
+          "failing_tests": [
+            "Bottom4HttpEndToEndTest#cyrillicPayload_survivesTheWire"
+          ],
+          "seconds": 3.95
+        }
+      },
+      "first_detected": "B4"
+    }
+  ]
+}

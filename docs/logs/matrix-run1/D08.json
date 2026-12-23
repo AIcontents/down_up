@@ -1,0 +1,49 @@
+{
+  "id": "D08",
+  "layer": "Сервис",
+  "expected": "S2",
+  "title": "Статистика не дополняет отсутствующие статусы нулями",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 1.43
+    },
+    "S2": {
+      "total": 45,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#stats_fillsMissingStatusesWithZero_andReportsOverdue"
+      ],
+      "seconds": 1.47
+    },
+    "S3": {
+      "total": 20,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#stats_onEmptyDatabase_reportsZeroForEveryStatus"
+      ],
+      "seconds": 1.89
+    },
+    "S4": {
+      "total": 6,
+      "failed": 0,
+      "detected": false,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [],
+      "seconds": 3.18
+    }
+  },
+  "first_detected": "S2"
+}

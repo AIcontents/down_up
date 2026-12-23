@@ -1,0 +1,57 @@
+{
+  "id": "D03",
+  "layer": "Контроллер",
+  "expected": "S1",
+  "title": "Контроллер передаёт в сервис page и size в перепутанном порядке",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 3,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage1ControllerWithStubServiceTest#list_passesStatusPageAndSizeToService",
+        "Stage1ControllerWithStubServiceTest#list_serializesThePageEnvelope",
+        "Stage1ControllerWithStubServiceTest#list_withoutParameters_usesDefaults"
+      ],
+      "seconds": 1.41
+    },
+    "S2": {
+      "total": 45,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#list_passesFiltersToRepository_andBuildsThePageFromItsAnswers"
+      ],
+      "seconds": 1.47
+    },
+    "S3": {
+      "total": 20,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#list_filtersByStatusAndPaginates",
+        "Stage3FullStackWithDatabaseTest#list_isOrderedByPriorityThenDueDateThenId"
+      ],
+      "seconds": 1.9
+    },
+    "S4": {
+      "total": 6,
+      "failed": 2,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage4EndToEndHttpTest#lifecycle_overRealHttp",
+        "Stage4EndToEndHttpTest#queryString_reachesTheController"
+      ],
+      "seconds": 3.17
+    }
+  },
+  "first_detected": "S1"
+}

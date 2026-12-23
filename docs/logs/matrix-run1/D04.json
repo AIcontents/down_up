@@ -1,0 +1,53 @@
+{
+  "id": "D04",
+  "layer": "Контроллер",
+  "expected": "S1",
+  "title": "Недопустимый переход статуса не превращается в 409 (падает в 500)",
+  "stages": {
+    "S1": {
+      "total": 47,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage1ControllerWithStubServiceTest#changeStatus_whenServiceRejectsTransition_returns409"
+      ],
+      "seconds": 1.46
+    },
+    "S2": {
+      "total": 45,
+      "failed": 12,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage2ControllerAndServiceTest#changeStatus_followsTheTransitionTable"
+      ],
+      "seconds": 1.5
+    },
+    "S3": {
+      "total": 20,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage3FullStackWithDatabaseTest#illegalTransition_returns409_andLeavesTheStoredStatusUntouched"
+      ],
+      "seconds": 1.9
+    },
+    "S4": {
+      "total": 6,
+      "failed": 1,
+      "detected": true,
+      "crashed": false,
+      "timed_out": false,
+      "failing_tests": [
+        "Stage4EndToEndHttpTest#errors_travelAsStatusCodesWithJsonBodies"
+      ],
+      "seconds": 3.21
+    }
+  },
+  "first_detected": "S1"
+}
